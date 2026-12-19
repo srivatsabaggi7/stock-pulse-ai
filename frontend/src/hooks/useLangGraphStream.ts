@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { stockpulseApi } from "../services/stockpulseApi";
+import { demoEngine } from "../services/demoEngine";
+import { IS_DEMO_MODE, stockpulseApi } from "../services/stockpulseApi";
 import type {
   CovariateOverrides,
   DraftPOItem,
@@ -95,7 +96,6 @@ export function useLangGraphStream(onCompleted?: () => void) {
       }
 
       es.onerror = () => {
-        // Reconcile state via GET /runs/{threadId} in case stream closed cleanly on completion
         stockpulseApi
           .getRunState(tid)
           .then((snap: RunStateResponse) => {
@@ -133,6 +133,12 @@ export function useLangGraphStream(onCompleted?: () => void) {
       setStatus("RUNNING");
 
       try {
+        if (IS_DEMO_MODE) {
+          const res = await demoEngine.startDemoRun(covariates, handleParsedEvent);
+          setThreadId(res.thread_id);
+          setRunId(res.run_id);
+          return;
+        }
         const res = await stockpulseApi.startRun(targetStores, targetSkus, covariates);
         setThreadId(res.thread_id);
         setRunId(res.run_id);
@@ -142,7 +148,7 @@ export function useLangGraphStream(onCompleted?: () => void) {
         setErrorMsg(err instanceof Error ? err.message : "Failed to start replenishment run");
       }
     },
-    [attachEventSource]
+    [attachEventSource, handleParsedEvent]
   );
 
   const submitHITLDecisions = useCallback(
@@ -152,17 +158,32 @@ export function useLangGraphStream(onCompleted?: () => void) {
       setErrorMsg(null);
       try {
         const res = await stockpulseApi.resumeRun(threadId, decisions, reviewer);
-        setStatus("COMPLETED");
-        setAllDraftPOs(res.draft_pos);
-        setDrawerOpen(false);
-        onCompleted?.();
+        if (IS_DEMO_MODE) {
+          handleParsedEvent({
+            event_type: "completed",
+            thread_id: threadId,
+            run_id: res.run_id,
+            node: "commit_purchase_orders",
+            status: "completed",
+            latency_ms: 22,
+            message: `Operator decision received from ${reviewer}. Persisted ${res.draft_pos.length} Purchase Order(s).`,
+            evidence: [],
+            data: { committed_pos: res.draft_pos },
+            timestamp: new Date().toISOString(),
+          });
+        } else {
+          setStatus("COMPLETED");
+          setAllDraftPOs(res.draft_pos);
+          setDrawerOpen(false);
+          onCompleted?.();
+        }
       } catch (err) {
         setErrorMsg(err instanceof Error ? err.message : "Failed to resume HITL workflow");
       } finally {
         setIsResuming(false);
       }
     },
-    [onCompleted, threadId]
+    [handleParsedEvent, onCompleted, threadId]
   );
 
   return {

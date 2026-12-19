@@ -11,6 +11,8 @@
 
 Autonomous quick-commerce inventory intelligence and replenishment system that prevents 10-minute delivery stockouts and perishable dairy/produce spoilage across Bengaluru dark stores using live Open-Meteo weather covariates, Google TimesFM 3.0 quantile forecasting, LangGraph multi-agent orchestration, and human-in-the-loop purchase order approvals.
 
+**Live Interactive Preview (GitHub Pages)**: https://srivatsabaggi7.github.io/stock-pulse-ai/
+
 ---
 
 ## The Problem & Why This Architecture
