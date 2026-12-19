@@ -26,6 +26,7 @@ env/
 *.sqlite
 *.sqlite3
 data/*.db*
+screenshots/
 data/decisions/decisions.json
 data/logs/system_logs.json
 data/inventory/inventory.json
