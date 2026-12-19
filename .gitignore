@@ -1,0 +1,44 @@
+# Node.js
+node_modules/
+dist/
+build/
+*.log
+npm-debug.log*
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python & Tooling Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local SQLite & Generated Artifacts
+*.db
+*.sqlite
+*.sqlite3
+data/*.db*
+data/decisions/decisions.json
+data/logs/system_logs.json
+data/inventory/inventory.json
+
+# IDEs & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Legacy Local Archives
+INVISTA architecture/
+INVISTA.pptx
+INVISTA.zip
+temp_pptx_content/

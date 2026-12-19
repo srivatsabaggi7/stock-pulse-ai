@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #dce5e0;
+    color: #162c25;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Space Grotesk", system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+.tabular-telemetry {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom range slider track & thumb in botanical emerald/mulberry */
+input[type="range"].stockpulse-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #b6c6be;
+  outline: none;
+}
+
+input[type="range"].stockpulse-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #116a52;
+  border: 2px solid #ebf1ed;
+  box-shadow: 0 1px 3px rgba(22, 44, 37, 0.28);
+  cursor: pointer;
+}
+
+input[type="range"].stockpulse-range.accent-plum::-webkit-slider-thumb {
+  background: #7a2e5d;
+}
+
+/* Soft sage scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #dce5e0;
+}
+::-webkit-scrollbar-thumb {
+  background: #a5b8af;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #889e93;
+}

@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: stockpulse-ai
+    env: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 18.x
+      - key: PYTHON_VERSION
+        value: 3.11.x
+      - key: PORT
+        value: 3001
